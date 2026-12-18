@@ -1,0 +1,28 @@
+# Netlify config for the clickable prototype.
+# The prototype is a single static page, so there is no build step.
+[build]
+  publish = "prototype"
+
+# /member opens the member zone and /join the public launch waitlist;
+# everything else opens the organiser view.
+[[redirects]]
+  from = "/member"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/member/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/join"
+  to = "/index.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
